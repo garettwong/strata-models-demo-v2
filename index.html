@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MVii Models — Artistic Craftsmanship. Unparalleled Innovation.</title>
+<meta name="description" content="MVii Models — bespoke architectural model making, 3D printing, AR/VR integration and rendering. Concept redesign.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0a0908;--bg2:#141210;--panel:#181512;
+ --ink:#f5f2ea;--muted:#a89f8d;--dim:rgba(245,242,234,.34);
+ --bronze:#c8a06a;--bronze-soft:rgba(200,160,106,.35);--bronze-glow:rgba(200,160,106,.16);
+ --line:rgba(245,242,234,.12);
+ --serif:'Fraunces',serif;--sans:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--bronze-soft);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,60px)}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze)}
+.disclaimer{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:900;background:rgba(10,9,8,.9);border:1px solid var(--line);border-radius:50px;padding:7px 16px;font-size:.66rem;letter-spacing:.04em;color:var(--muted);backdrop-filter:blur(6px);white-space:nowrap}
+
+/* ---------- NAV ---------- */
+.mv-nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,60px);transition:background .3s,border-color .3s,padding .3s;border-bottom:1px solid transparent}
+.mv-nav.on{background:rgba(10,9,8,.86);backdrop-filter:blur(10px);border-color:var(--line);padding:14px clamp(20px,5vw,60px)}
+.mv-logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:1.15rem;letter-spacing:.01em}
+.mv-mark{width:34px;height:34px;border:1px solid var(--bronze-soft);border-radius:4px;display:grid;place-items:center;font-family:var(--sans);font-weight:800;font-size:.62rem;letter-spacing:.02em;color:var(--bronze)}
+.mv-links{display:flex;gap:38px;font-size:.84rem;font-weight:600;color:var(--muted)}
+.mv-links a{position:relative;padding:4px 0;transition:color .25s}
+.mv-links a:hover{color:var(--ink)}
+.mv-links a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--bronze);transition:right .3s}
+.mv-links a:hover::after{right:0}
+.mv-cta{position:relative;background:var(--bronze);color:#141210;padding:11px 22px;border-radius:3px;font-weight:700;font-size:.8rem;letter-spacing:.02em;white-space:nowrap;will-change:transform}
+.mv-burger{display:none;flex-direction:column;gap:5px;width:26px;background:none;border:none;cursor:pointer;padding:6px}
+.mv-burger span{display:block;width:100%;height:1.5px;background:var(--ink);transition:transform .3s,opacity .3s}
+.mv-burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.mv-burger.open span:nth-child(2){opacity:0}
+.mv-burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mv-mobile-menu{position:fixed;inset:0;z-index:480;background:rgba(10,9,8,.98);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;opacity:0;pointer-events:none;transition:opacity .3s}
+.mv-mobile-menu.open{opacity:1;pointer-events:auto}
+.mv-mobile-menu a{font-family:var(--serif);font-size:1.8rem;font-weight:600;color:var(--ink)}
+.mv-mobile-menu a.mv-cta{font-family:var(--sans);font-size:.9rem;margin-top:10px}
+@media(max-width:860px){.mv-links{display:none}.mv-nav>.mv-cta{display:none}.mv-burger{display:flex}}
+
+/* ---------- HERO ---------- */
+.mv-hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#0a0908;display:flex;flex-direction:column}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mv-hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.35) 0%,rgba(10,9,8,.15) 40%,rgba(10,9,8,.75) 100%);pointer-events:none}
+.mv-hero-inner{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 24px 60px}
+.mv-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--bronze-soft);border-radius:50px;padding:8px 18px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-bottom:30px}
+.mv-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--bronze);box-shadow:0 0 10px var(--bronze)}
+.mv-hero h1{font-family:var(--serif);font-size:clamp(2.6rem,6.4vw,5.2rem);font-weight:600;letter-spacing:-.01em;line-height:1.06;color:var(--ink)}
+.mv-hero h1 .dim{color:var(--dim);font-style:italic;font-weight:500}
+.mv-hero p{color:var(--muted);margin:26px auto 0;max-width:46ch;font-size:1.06rem}
+.mv-btns{margin-top:38px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.mv-btn{position:relative;padding:16px 30px;border-radius:3px;font-weight:700;font-size:.88rem;letter-spacing:.02em;will-change:transform;transition:background .3s,border-color .3s}
+.mv-btn.solid{background:var(--bronze);color:#141210}
+.mv-btn.solid:hover{background:#dbb37e}
+.mv-btn.ghost{border:1px solid var(--line);color:var(--ink)}
+.mv-btn.ghost:hover{border-color:var(--bronze-soft)}
+.mv-scrollcue{position:relative;z-index:3;text-align:center;padding-bottom:34px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.mv-scrollcue span{display:inline-block;width:1px;height:26px;background:linear-gradient(var(--bronze),transparent);margin-top:10px;animation:mvScroll 1.8s ease-in-out infinite}
+@keyframes mvScroll{0%{opacity:0;transform:translateY(-6px)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+/* ---------- STATS ---------- */
+.mv-stats{padding:90px 0;border-bottom:1px solid var(--line)}
+.mv-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mv-stat{text-align:center;padding:0 12px}
+.mv-stat .n{font-family:var(--serif);font-size:clamp(2.1rem,4.4vw,3.2rem);font-weight:600;color:var(--bronze);min-height:1.2em}
+.mv-stat .l{margin-top:10px;color:var(--muted);font-size:.82rem;letter-spacing:.04em}
+@media(max-width:760px){.mv-stats-grid{grid-template-columns:repeat(2,1fr);row-gap:44px}}
+
+/* ---------- SECTION HEADS ---------- */
+.mv-sec{padding:120px 0}
+.mv-sec-head{max-width:640px;margin-bottom:64px}
+.mv-sec-head h2{font-family:var(--serif);font-size:clamp(1.9rem,4vw,3rem);font-weight:600;letter-spacing:-.01em;margin-top:14px}
+.mv-sec-head p{color:var(--muted);margin-top:16px;font-size:1rem;max-width:52ch}
+
+/* ---------- SERVICES (tilt cards) ---------- */
+.mv-services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mv-tcard{position:relative;border-radius:6px;background:var(--panel);border:1px solid var(--line);padding:30px 26px;min-height:220px;transition:transform .25s cubic-bezier(.22,.61,.36,1);transform-style:preserve-3d;will-change:transform;overflow:hidden}
+.mv-tglow{position:absolute;inset:0;background:radial-gradient(circle at var(--px,50%) var(--py,50%),rgba(200,160,106,.14),transparent 46%);opacity:0;transition:opacity .3s;pointer-events:none}
+.mv-tcard.on .mv-tglow{opacity:1}
+.mv-tcard .num{font-family:var(--serif);font-size:.85rem;color:var(--bronze);opacity:.8}
+.mv-tcard h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin-top:18px;transform:translateZ(30px)}
+.mv-tcard p{color:var(--muted);margin-top:10px;font-size:.9rem;line-height:1.55;transform:translateZ(20px)}
+@media(max-width:900px){.mv-services{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.mv-services{grid-template-columns:1fr}}
+
+/* ---------- PORTFOLIO (3D ring) ---------- */
+.mv-portfolio{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mv-ring-scene{height:640px;display:grid;place-items:center;perspective:1200px;overflow:hidden;touch-action:none;cursor:grab;position:relative}
+.mv-ring-scene:active{cursor:grabbing}
+.mv-ring{position:relative;width:clamp(160px,22vw,240px);height:calc(clamp(160px,22vw,240px)*1.25);transform-style:preserve-3d;will-change:transform}
+.mv-ring-item{position:absolute;inset:0;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 22px 55px rgba(0,0,0,.55);border:1px solid rgba(245,242,234,.1);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+.mv-ring-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,9,8,.55))}
+.mv-ring-label{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:20;background:rgba(10,9,8,.85);border:1px solid var(--line);border-radius:50px;padding:8px 18px;font-size:.68rem;font-weight:700;letter-spacing:.1em;color:var(--muted);pointer-events:none;transition:color .25s;white-space:nowrap}
+.mv-ring-label.ready{color:var(--bronze)}
+.mv-lbx{position:fixed;inset:0;z-index:700;background:rgba(6,5,4,.95);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.mv-lbx.open{display:flex;opacity:1}
+.mv-lbx img{max-width:88vw;max-height:84vh;object-fit:contain;border-radius:8px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.mv-lbx-back{position:absolute;top:24px;left:24px;background:rgba(20,18,16,.92);border:1px solid var(--line);border-radius:50px;padding:10px 18px 10px 14px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.25s}
+.mv-lbx-back:hover{border-color:var(--bronze);color:var(--bronze)}
+
+/* ---------- GLOBAL MAP ---------- */
+.mv-map-wrap{display:flex;flex-direction:column;align-items:center}
+.mv-worldmap{width:min(1080px,96vw);height:auto;display:block}
+.mv-worldmap .land{fill:#1c1a17;stroke:#0a0908;stroke-width:.4}
+.mv-arc{fill:none;stroke:rgba(245,242,234,.28);stroke-width:1.1;stroke-linecap:round}
+.mv-arc-dot{fill:var(--bronze)}
+.mv-node-core{fill:var(--ink)}
+.mv-node-ring{fill:none;stroke:var(--bronze);stroke-width:1.4}
+.mv-office-list{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;width:min(1080px,96vw);margin-top:36px}
+.mv-office{text-align:center;padding:16px 8px;border-top:1px solid var(--line)}
+.mv-office .city{font-family:var(--serif);font-weight:600;font-size:1rem}
+.mv-office .country{color:var(--muted);font-size:.76rem;margin-top:4px;letter-spacing:.03em}
+@media(max-width:760px){.mv-office-list{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- TESTIMONIAL ---------- */
+.mv-quote-wrap{position:relative;padding:130px 0;text-align:center;overflow:hidden}
+.mv-quote-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px circle at var(--qx,50%) var(--qy,50%),var(--bronze-glow),transparent 60%);transition:background .1s}
+.mv-quote{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 24px}
+.mv-quote .mark{font-family:var(--serif);font-size:4rem;color:var(--bronze);line-height:1;opacity:.75}
+.mv-quote blockquote{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2rem);font-weight:500;font-style:italic;line-height:1.5;color:var(--ink)}
+.mv-quote cite{display:block;margin-top:28px;font-style:normal;color:var(--muted);font-size:.88rem;letter-spacing:.03em}
+.mv-quote cite b{color:var(--ink)}
+
+/* ---------- MARQUEE ---------- */
+.mv-trusted{padding:70px 0 100px}
+.mv-mq-row{display:flex;gap:16px;width:max-content;animation:mvMq 34s linear infinite}
+.mv-mq-row.rev{animation-direction:reverse;margin-top:16px}
+.mv-trusted:hover .mv-mq-row{animation-play-state:paused}
+@keyframes mvMq{to{transform:translateX(-50%)}}
+.mv-mq-pill{display:inline-flex;align-items:center;padding:13px 26px;border-radius:50px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:.92rem;color:var(--muted);white-space:nowrap}
+
+/* ---------- CTA BAND ---------- */
+.mv-cta-band{position:relative;padding:110px 0;text-align:center;border-top:1px solid var(--line);overflow:hidden}
+.mv-cta-band h2{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.4rem);font-weight:600;letter-spacing:-.01em}
+.mv-cta-band p{color:var(--muted);margin:18px auto 0;max-width:48ch}
+.mv-cta-band .mv-btns{margin-top:34px}
+
+/* ---------- FOOTER ---------- */
+.mv-footer{border-top:1px solid var(--line);padding:70px 0 120px}
+.mv-foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.mv-foot-brand .mv-logo{margin-bottom:16px}
+.mv-foot-brand p{color:var(--muted);font-size:.86rem;max-width:34ch}
+.mv-foot-social{display:flex;gap:12px;margin-top:22px}
+.mv-foot-social a{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:var(--muted);transition:.25s}
+.mv-foot-social a:hover{border-color:var(--bronze-soft);color:var(--bronze)}
+.mv-foot-col h4{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-bottom:18px}
+.mv-foot-col a,.mv-foot-col p{display:block;color:var(--muted);font-size:.86rem;margin-bottom:10px}
+.mv-foot-col a:hover{color:var(--ink)}
+.mv-foot-bottom{margin-top:60px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.78rem}
+@media(max-width:860px){.mv-foot-grid{grid-template-columns:1fr 1fr;row-gap:40px}}
+@media(max-width:560px){.mv-foot-grid{grid-template-columns:1fr}}
+
+/* ---------- CURSOR ---------- */
+.mv-cursor,.mv-cring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;mix-blend-mode:difference}
+.mv-cursor{width:6px;height:6px;background:#fff}
+.mv-cring{width:38px;height:38px;border:1px solid rgba(245,242,234,.75);transition:width .3s,height .3s,background .3s}
+.mv-cring.h{width:64px;height:64px;background:rgba(245,242,234,.1)}
+@media (hover:hover) and (pointer:fine){body.mvcon,body.mvcon a,body.mvcon .mv-btn,body.mvcon .mv-cta{cursor:none}}
+@media (hover:none),(pointer:coarse){.mv-cursor,.mv-cring{display:none!important}}
+</style>
+</head>
+<body>
+
+<div class="disclaimer">Concept redesign preview &middot; not the live mviimodels.com site</div>
+
+<div class="mv-cursor" id="mvCur"></div><div class="mv-cring" id="mvRng"></div>
+
+<!-- NAV -->
+<nav class="mv-nav" id="mvNav">
+ <a class="mv-logo" href="#top"><span class="mv-mark">MV<br>ii</span>MVii Models</a>
+ <div class="mv-links">
+  <a href="#services">Services</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#global">Global</a>
+  <a href="#contact">Contact</a>
+ </div>
+ <a class="mv-cta mag" href="#contact">Request a Quote</a>
+ <button class="mv-burger" id="mvBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mv-mobile-menu" id="mvMobileMenu">
+ <a href="#services">Services</a>
+ <a href="#portfolio">Portfolio</a>
+ <a href="#global">Global</a>
+ <a href="#contact">Contact</a>
+ <a class="mv-cta" href="#contact">Request a Quote</a>
+</div>
+
+<!-- HERO -->
+<section class="mv-hero" id="top">
+ <canvas id="heroCanvas"></canvas>
+ <div class="mv-hero-veil"></div>
+ <div class="mv-hero-inner">
+  <span class="mv-badge"><span class="dot"></span>18+ Years of Architectural Craftsmanship</span>
+  <h1>Models that<br><span class="dim">move beyond</span><br>blueprints.</h1>
+  <p>From bespoke physical models to AR/VR-integrated visualizations — MVii turns architectural vision into a tangible, unforgettable experience.</p>
+  <div class="mv-btns">
+   <a class="mv-btn solid mag" href="#portfolio">View Our Work</a>
+   <a class="mv-btn ghost mag" href="#contact">Request a Quote &#8594;</a>
+  </div>
+ </div>
+ <div class="mv-scrollcue">Scroll<span></span></div>
+</section>
+
+<!-- STATS -->
+<section class="mv-stats">
+ <div class="wrap mv-stats-grid">
+  <div class="mv-stat"><div class="n" data-final="82 Years">0</div><div class="l">Combined team experience</div></div>
+  <div class="mv-stat"><div class="n" data-final="18+ Years">0</div><div class="l">Architectural consultancy</div></div>
+  <div class="mv-stat"><div class="n" data-final="4&ndash;5 Wks">0</div><div class="l">Typical full-color turnaround</div></div>
+  <div class="mv-stat"><div class="n" data-final="5 Studios">0</div><div class="l">Across four continents</div></div>
+ </div>
+</section>
+
+<!-- SERVICES -->
+<section class="mv-sec wrap" id="services">
+ <div class="mv-sec-head">
+  <span class="eyebrow">What We Do</span>
+  <h2>Craftsmanship, engineered.</h2>
+  <p>Every model unifies traditional hand craft with 3D print precision, AR/VR interaction and photoreal rendering &mdash; built the way a masterpiece is, not just a model.</p>
+ </div>
+ <div class="mv-services" id="mvServices">
+  <div class="mv-tcard"><div class="mv-tglow"></div><div class="num">01</div><h3>3D Technology</h3><p>Model manipulation, fly-through, walk-through and 4K rendering for full digital immersion.</p></div>
+  <div class="mv-tcard"><div class="mv-tglow"></div><div class="num">02</div><h3>Physical Models</h3><p>Bespoke, schematic, competition and mechanical models built to dimensional precision.</p></div>
+  <div class="mv-tcard"><div class="mv-tglow"></div><div class="num">03</div><h3>3D Printing</h3><p>Advanced fabrication techniques for detail that traditional model making can't match alone.</p></div>
+  <div class="mv-tcard"><div class="mv-tglow"></div><div class="num">04</div><h3>AR / VR Integration</h3><p>360&deg; virtual immersive experiences layered directly onto the physical model.</p></div>
+  <div class="mv-tcard"><div class="mv-tglow"></div><div class="num">05</div><h3>Rendering &amp; Visualization</h3><p>Highly realistic rendering and montage services that sell the vision before it's built.</p></div>
+  <div class="mv-tcard"><div class="mv-tglow"></div><div class="num">06</div><h3>Event Support</h3><p>On-site technical support for sales launches and exhibition engagements.</p></div>
+ </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="mv-portfolio" id="portfolio">
+ <div class="wrap" style="padding-top:110px">
+  <div class="mv-sec-head">
+   <span class="eyebrow">Portfolio</span>
+   <h2>Spin the studio.</h2>
+   <p>Drag to rotate, pinch or scroll to zoom in on the detail, tap once to pause and tap again to view a project in full.</p>
+  </div>
+ </div>
+ <div class="mv-ring-scene" id="mvRingScene">
+  <div class="mv-ring" id="mvRing"></div>
+  <div class="mv-ring-label" id="mvRingLabel">Drag to spin &middot; tap to pause</div>
+ </div>
+ <div style="height:70px"></div>
+</section>
+
+<!-- GLOBAL -->
+<section class="mv-sec wrap" id="global">
+ <div class="mv-sec-head">
+  <span class="eyebrow">Global Reach</span>
+  <h2>One studio. Five continents.</h2>
+  <p>Nearly two decades of architectural consultancy across the UK, USA, Canada, Australia, Vietnam, Thailand, Cambodia, the Middle East and Hong Kong.</p>
+ </div>
+ <div class="mv-map-wrap">
+  <svg id="mvWorld" class="mv-worldmap" viewBox="0 35 2000 805" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+   <defs><filter id="mvGlow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   <g id="mvCountries"></g>
+   <g id="mvArcs"></g><g id="mvNodes"></g>
+  </svg>
+  <div class="mv-office-list">
+   <div class="mv-office"><div class="city">Hong Kong</div><div class="country">Head Office &middot; Kwun Tong</div></div>
+   <div class="mv-office"><div class="city">Dongguan</div><div class="country">China Studio</div></div>
+   <div class="mv-office"><div class="city">Montreal</div><div class="country">Canada</div></div>
+   <div class="mv-office"><div class="city">Dubai</div><div class="country">Ras Al Khor, UAE</div></div>
+   <div class="mv-office"><div class="city">Beirut</div><div class="country">Lebanon</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="mv-quote-wrap" id="mvQuoteWrap">
+ <div class="mv-quote-glow" id="mvQuoteGlow"></div>
+ <div class="mv-quote">
+  <div class="mark">&#8220;</div>
+  <blockquote>MVii doesn't just build models &mdash; they build trust. Every dimension, every finish, considered like it's their own project.</blockquote>
+  <cite><b>Balazs</b> &middot; Partner, Kengo Kuma &amp; Associates</cite>
+ </div>
+</section>
+
+<!-- TRUSTED BY -->
+<section class="mv-trusted wrap">
+ <div class="mv-sec-head" style="margin-bottom:40px">
+  <span class="eyebrow">Trusted By</span>
+  <h2 style="font-size:clamp(1.5rem,2.6vw,2rem)">Architects &amp; developers worldwide.</h2>
+ </div>
+</section>
+<div class="mv-trusted" style="padding-top:0;overflow:hidden">
+ <div class="mv-mq-row" id="mqRow1"></div>
+ <div class="mv-mq-row rev" id="mqRow2"></div>
+</div>
+
+<!-- CTA BAND -->
+<section class="mv-cta-band wrap" id="mvCtaBand">
+ <h2>Ready to bring your<br>next project to life?</h2>
+ <p>Tell us your dimensions, timeline and finish &mdash; we'll turn it into a quotation and a model worth unveiling.</p>
+ <div class="mv-btns">
+  <a class="mv-btn solid mag" href="mailto:info@mviimodels.com">Request a Quote &#8594;</a>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="mv-footer wrap" id="contact">
+ <div class="mv-foot-grid">
+  <div class="mv-foot-brand">
+   <div class="mv-logo"><span class="mv-mark">MV<br>ii</span></div>
+   <p>Artistic craftsmanship, unparalleled innovation. Bespoke architectural models unifying craft, 3D print precision and AR/VR interaction.</p>
+   <div class="mv-foot-social">
+    <a href="https://www.facebook.com/MVii-Models-Limited-102078568341267" target="_blank" rel="noopener">f</a>
+    <a href="https://www.youtube.com/channel/UCMU7um5gSguwDmzPSTshwYg/videos" target="_blank" rel="noopener">&#9654;</a>
+   </div>
+  </div>
+  <div class="mv-foot-col">
+   <h4>Head Office</h4>
+   <p>Room G, 7/F, High Win Factory Building,<br>47 Hoi Yuen Rd, Kwun Tong,<br>Kowloon, Hong Kong</p>
+  </div>
+  <div class="mv-foot-col">
+   <h4>Contact</h4>
+   <a href="mailto:info@mviimodels.com">info@mviimodels.com</a>
+   <a href="tel:+85290687068">WhatsApp &middot; +852 9068 7068</a>
+   <a href="tel:+85236187428">Direct &middot; +852 3618 7428</a>
+   <a href="tel:+85234212811">Tel &middot; +852 3421 2811</a>
+  </div>
+  <div class="mv-foot-col">
+   <h4>Other Studios</h4>
+   <p>Dongguan, China</p>
+   <p>Montreal, Canada</p>
+   <p>Dubai, UAE</p>
+   <p>Beirut, Lebanon</p>
+  </div>
+ </div>
+ <div class="mv-foot-bottom">
+  <span>&copy; MVii Models Limited &mdash; concept redesign preview</span>
+  <span>Artistic Craftsmanship. Unparalleled Innovation.</span>
+ </div>
+</footer>
+
+<div class="mv-lbx" id="mvLbx"><button id="mvLbxClose" class="mv-lbx-back">&#8617; Back</button><img id="mvLbxImg" alt=""></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="map-data.js"></script>
+<script>
+(function(){
+ // Smooth scroll
+ try{if(window.Lenis){var l=new Lenis({lerp:.1});function raf(t){l.raf(t);requestAnimationFrame(raf);}requestAnimationFrame(raf);}}catch(e){}
+
+ // Nav solid-on-scroll
+ var nav=document.getElementById('mvNav');
+ function navState(){nav.classList.toggle('on',(window.scrollY||document.documentElement.scrollTop)>40);}
+ addEventListener('scroll',navState,{passive:true});navState();
+
+ // Mobile menu
+ var burger=document.getElementById('mvBurger'),mmenu=document.getElementById('mvMobileMenu');
+ function closeMenu(){burger.classList.remove('open');mmenu.classList.remove('open');document.body.style.overflow='';}
+ burger.addEventListener('click',function(){
+  var opening=!mmenu.classList.contains('open');
+  burger.classList.toggle('open',opening);mmenu.classList.toggle('open',opening);
+  document.body.style.overflow=opening?'hidden':'';
+ });
+ mmenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+
+ // Custom cursor + magnetic
+ var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(fine){
+  document.body.classList.add('mvcon');
+  var cd=document.getElementById('mvCur'),cr=document.getElementById('mvRng');
+  var px=innerWidth/2,py=innerHeight/2,rx=px,ry=py;
+  addEventListener('mousemove',function(e){px=e.clientX;py=e.clientY;cd.style.transform='translate('+px+'px,'+py+'px) translate(-50%,-50%)';});
+  (function rc(){rx+=(px-rx)*.18;ry+=(py-ry)*.18;cr.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';requestAnimationFrame(rc);})();
+  addEventListener('mouseover',function(e){if(e.target.closest('a,button'))cr.classList.add('h');});
+  addEventListener('mouseout',function(e){if(e.target.closest('a,button'))cr.classList.remove('h');});
+  document.querySelectorAll('.mag').forEach(function(el){
+   el.addEventListener('mousemove',function(e){var b=el.getBoundingClientRect();el.style.transform='translate('+((e.clientX-(b.left+b.width/2))*.3)+'px,'+((e.clientY-(b.top+b.height/2))*.3)+'px)';});
+   el.addEventListener('mouseleave',function(){el.style.transform='';});
+  });
+ }
+
+ // Tilt cards
+ document.querySelectorAll('.mv-tcard').forEach(function(card){
+  function move(e){var b=card.getBoundingClientRect();var px2=(e.clientX-b.left)/b.width,py2=(e.clientY-b.top)/b.height;var rx2=(0.5-py2)*10,ry2=(px2-0.5)*12;card.style.transform='perspective(900px) rotateX('+rx2.toFixed(2)+'deg) rotateY('+ry2.toFixed(2)+'deg) translateY(-4px)';card.style.setProperty('--px',(px2*100).toFixed(1)+'%');card.style.setProperty('--py',(py2*100).toFixed(1)+'%');card.classList.add('on');}
+  function leave(){card.style.transform='';card.classList.remove('on');}
+  card.addEventListener('pointermove',move);card.addEventListener('pointerleave',leave);
+ });
+
+ // Stats: scramble-in on scroll into view
+ var chars='!<>-_\\/[]{}=+*^?#0123456789';
+ function scramble(el,target){var old=el.textContent,len=Math.max(old.length,target.length),q=[];
+  for(var i=0;i<len;i++){var s=Math.floor(Math.random()*24),e=s+Math.floor(Math.random()*24);q.push({t:target[i]||'',s:s,e:e,c:''});}
+  var fr=0;function up(){var out='',done=0;for(var i=0;i<q.length;i++){var o=q[i];if(fr>=o.e){done++;out+=o.t;}else if(fr>=o.s){if(!o.c||Math.random()<0.3)o.c=chars[Math.floor(Math.random()*chars.length)];out+=o.c;}else{out+='';}}el.textContent=out;if(done===q.length)return;fr++;requestAnimationFrame(up);}up();}
+ var statEls=document.querySelectorAll('.mv-stat .n');
+ if('IntersectionObserver' in window){
+  var seen=new WeakSet();
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting&&!seen.has(en.target)){seen.add(en.target);scramble(en.target,en.target.getAttribute('data-final'));}});},{threshold:.5});
+  statEls.forEach(function(el){io.observe(el);});
+ }else{statEls.forEach(function(el){el.textContent=el.getAttribute('data-final');});}
+
+ // Testimonial spotlight
+ var qw=document.getElementById('mvQuoteWrap');
+ qw.addEventListener('pointermove',function(e){var b=qw.getBoundingClientRect();qw.style.setProperty('--qx',((e.clientX-b.left)/b.width*100).toFixed(1)+'%');qw.style.setProperty('--qy',((e.clientY-b.top)/b.height*100).toFixed(1)+'%');});
+
+ // Marquee content
+ var CLIENTS=["Zaha Hadid Architects","Kengo Kuma & Associates","BIG","KPF","Grimshaw Global","AECOM","China Chem","New World China","Swire","Hongkong Land","CLP","Airport Authority HK","CUHK","PolyU"];
+ function mqrow(id){var el=document.getElementById(id);var html=CLIENTS.map(function(c){return '<span class="mv-mq-pill">'+c+'</span>';}).join('');el.innerHTML=html+html;}
+ mqrow('mqRow1');mqrow('mqRow2');
+
+ // ---------- Hero smoke shader ----------
+ (function(){
+  if(!window.THREE)return;
+  var NOISE=`
+vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float snoise(vec3 v){
+ const vec2 C=vec2(1.0/6.0,1.0/3.0);const vec4 D=vec4(0.0,0.5,1.0,2.0);
+ vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+ vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.0-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+ vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+ i=mod289(i);
+ vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+ float n_=0.142857142857;vec3 ns=n_*D.wyz-D.xzx;
+ vec4 j=p-49.0*floor(p*ns.z*ns.z);
+ vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.0*x_);
+ vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.0-abs(x)-abs(y);
+ vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+ vec4 s0=floor(b0)*2.0+1.0;vec4 s1=floor(b1)*2.0+1.0;vec4 sh=-step(h,vec4(0.0));
+ vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+ vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+ vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+ p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+ vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);m=m*m;
+ return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}`;
+  var VS='void main(){gl_Position=vec4(position.xy,0.0,1.0);}';
+  var FS=NOISE+`
+precision highp float;uniform float uTime;uniform vec2 uRes;uniform vec2 uMouse;
+float fbm(vec3 p){float a=0.5,s=0.0;for(int i=0;i<6;i++){s+=a*snoise(p);p*=2.02;a*=0.5;}return s;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/uRes.xy;float asp=uRes.x/uRes.y;
+ vec2 p=vec2(uv.x*asp,uv.y)*1.25;float t=uTime*0.04;
+ vec2 m=vec2(uMouse.x*asp,uMouse.y)*1.25;
+ vec3 q=vec3(p*1.4,t);float w1=fbm(q);
+ float w2=fbm(q+vec3(w1*1.1)+vec3(3.4,1.9,0.0));
+ float f=fbm(vec3(p*1.3+vec2(w2*1.0),t*1.1));
+ float d=distance(p,m);f+=0.09*sin(d*11.0-uTime*1.4)*exp(-d*2.4);
+ float v=clamp(f*0.6+0.42,0.0,1.0);
+ vec3 base=vec3(0.039,0.035,0.031);
+ vec3 bronze=vec3(0.545,0.408,0.239);
+ vec3 col=mix(base,bronze*0.55,smoothstep(0.5,0.86,v));
+ col=mix(col,bronze*1.15,smoothstep(0.83,1.0,v)*0.6);
+ col*=1.0-0.45*pow(distance(uv,vec2(0.5,0.42)),2.0);
+ gl_FragColor=vec4(col,1.0);
+}`;
+  var cv=document.getElementById('heroCanvas');
+  var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+  var scene=new THREE.Scene();var cam=new THREE.Camera();
+  var uni={uTime:{value:0},uRes:{value:new THREE.Vector2(1,1)},uMouse:{value:new THREE.Vector2(0.5,0.42)}};
+  var mat=new THREE.ShaderMaterial({uniforms:uni,vertexShader:VS,fragmentShader:FS});
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat));
+  function resize(){var w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;renderer.setSize(w,h,false);uni.uRes.value.set(w*renderer.getPixelRatio(),h*renderer.getPixelRatio());}
+  resize();addEventListener('resize',resize);
+  var tm=new THREE.Vector2(0.5,0.42);
+  addEventListener('pointermove',function(e){tm.set(e.clientX/innerWidth,1.0-e.clientY/innerHeight);});
+  function tick(t){uni.uTime.value=t*0.001;uni.uMouse.value.lerp(tm,0.05);renderer.render(scene,cam);requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
+ })();
+
+ // ---------- Portfolio ring ----------
+ (function(){
+  var PHOTOS=["assets/model-aerial-towers.jpg","assets/render-tower-street.jpg","assets/ar-ipad-demo.jpg","assets/model-park-towers.jpg","assets/model-hotel-cluster.jpg","assets/model-beach-villas.jpg","assets/model-pool-deck.jpg","assets/event-exhibition.jpg"];
+  var ring=document.getElementById('mvRing');
+  ring.innerHTML=PHOTOS.map(function(s,i){return '<div class="mv-ring-item" data-i="'+i+'" style="background-image:url(\''+s+'\')"></div>';}).join('');
+  var scene=document.getElementById('mvRingScene');
+  var items=[].slice.call(ring.children),N=items.length,ang=360/N;
+  var iw=items[0].offsetWidth||200,RAD=Math.round((iw/2)/Math.tan(Math.PI/N))+20;
+  items.forEach(function(it,i){it.style.transform='rotateY('+(i*ang)+'deg) translateZ('+RAD+'px)';});
+  var rot=0,vel=0.05,dragging=false,lx=0,downX=0,downY=0,downT=0,moved=0,downTarget=null;
+  var zoom=1,zoomTarget=1,MIN_Z=1,MAX_Z=3;
+  var spinning=true;
+  var pointers={};
+  var lbl=document.getElementById('mvRingLabel');
+  var PERSP=1200,restScale=PERSP/(PERSP+RAD);
+  function dollyZ(mag){var s=restScale*mag;return PERSP-PERSP/s;}
+  function apply(){
+   ring.style.transform='translateZ('+dollyZ(zoom).toFixed(1)+'px) rotateY('+rot+'deg)';
+   lbl.textContent=Math.round(zoom*100)+'%'+(spinning?' &middot; tap to pause':' &middot; tap a card to view');
+   lbl.innerHTML=Math.round(zoom*100)+'% &middot; '+(spinning?'tap to pause':'tap a card to view');
+   lbl.classList.toggle('ready',!spinning);
+  }
+  function pinchDist(){var ks=Object.keys(pointers);if(ks.length<2)return 0;var a=pointers[ks[0]],b=pointers[ks[1]];return Math.hypot(a.x-b.x,a.y-b.y);}
+  var pinchStartDist=0,pinchStartZoom=1;
+  scene.addEventListener('pointerdown',function(e){
+   pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+   try{scene.setPointerCapture(e.pointerId);}catch(_){}
+   var ks=Object.keys(pointers);
+   if(ks.length===1){dragging=true;lx=e.clientX;downX=e.clientX;downY=e.clientY;downT=Date.now();moved=0;downTarget=e.target;}
+   else if(ks.length===2){dragging=false;pinchStartDist=pinchDist();pinchStartZoom=zoom;}
+  });
+  addEventListener('pointermove',function(e){
+   if(!pointers[e.pointerId])return;
+   pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+   var ks=Object.keys(pointers);
+   if(ks.length>=2){var d=pinchDist();if(pinchStartDist>0){zoomTarget=Math.max(MIN_Z,Math.min(MAX_Z,pinchStartZoom*(d/pinchStartDist)));}return;}
+   if(dragging){var dx=e.clientX-lx;lx=e.clientX;rot+=dx*0.35;vel=dx*0.06;moved=Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY);}
+  });
+  function endPointer(e){
+   delete pointers[e.pointerId];
+   var ks=Object.keys(pointers);
+   if(ks.length===1){var p=pointers[ks[0]];dragging=true;lx=p.x;moved=999;}
+   else if(ks.length===0){
+    dragging=false;
+    if(moved<8&&(Date.now()-downT)<500){handleTap();}
+   }
+  }
+  addEventListener('pointerup',endPointer);
+  addEventListener('pointercancel',endPointer);
+  scene.addEventListener('wheel',function(e){e.preventDefault();zoomTarget=Math.max(MIN_Z,Math.min(MAX_Z,zoomTarget-e.deltaY*0.0016));},{passive:false});
+  function handleTap(){
+   var el=downTarget&&downTarget.closest?downTarget.closest('.mv-ring-item'):null;
+   if(spinning){spinning=false;vel=0;return;}
+   if(el){openLbx(parseInt(el.getAttribute('data-i'),10));}
+   else{spinning=true;}
+  }
+  var lbx=document.getElementById('mvLbx'),lbxImg=document.getElementById('mvLbxImg');
+  function openLbx(i){lbxImg.src=PHOTOS[i];lbx.classList.add('open');document.body.style.overflow='hidden';}
+  function closeLbx(){lbx.classList.remove('open');document.body.style.overflow='';spinning=true;vel=0.05;}
+  document.getElementById('mvLbxClose').addEventListener('click',closeLbx);
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&lbx.classList.contains('open'))closeLbx();});
+  function tick(){
+   if(!dragging&&Object.keys(pointers).length<2){
+    if(spinning){rot+=vel;vel+=(0.05-vel)*0.03;}
+    else{rot+=vel;vel*=0.9;}
+   }
+   zoom+=(zoomTarget-zoom)*0.18;
+   apply();requestAnimationFrame(tick);
+  }
+  apply();requestAnimationFrame(tick);
+ })();
+
+ // ---------- Global map ----------
+ (function(){
+  if(!window.VTX_MAP)return;
+  var NS="http://www.w3.org/2000/svg",XL="http://www.w3.org/1999/xlink";
+  document.getElementById('mvCountries').innerHTML='<path class="land" d="'+VTX_MAP.land+'"/>';
+  var W=2000,H=1000;function P(lng,lat){return [(lng+180)/360*W,(90-lat)/180*H];}
+  var hub=[114.17,22.28];
+  var nodes=[[113.75,23.05],[-73.57,45.50],[55.27,25.20],[35.50,33.89]];
+  var arcsG=document.getElementById('mvArcs'),nodesG=document.getElementById('mvNodes'),hp=P(hub[0],hub[1]),ai=0;
+  nodes.forEach(function(n){var p=P(n[0],n[1]),dx=p[0]-hp[0],dy=p[1]-hp[1],dist=Math.sqrt(dx*dx+dy*dy);
+   var mx=(hp[0]+p[0])/2,my=(hp[1]+p[1])/2,lift=Math.min(dist*0.30,300),cx=mx,cy=my-lift;
+   var d="M"+hp[0].toFixed(1)+" "+hp[1].toFixed(1)+" Q"+cx.toFixed(1)+" "+cy.toFixed(1)+" "+p[0].toFixed(1)+" "+p[1].toFixed(1);
+   var path=document.createElementNS(NS,'path');path.setAttribute('d',d);path.setAttribute('class','mv-arc');path.setAttribute('id','mva'+ai);arcsG.appendChild(path);
+   var len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len;path.style.transition='stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1) '+(0.3+ai*0.15)+'s';
+   var dot=document.createElementNS(NS,'circle');dot.setAttribute('r','3.2');dot.setAttribute('class','mv-arc-dot');dot.setAttribute('filter','url(#mvGlow)');
+   var am=document.createElementNS(NS,'animateMotion');am.setAttribute('dur',(3.2+(ai%4)*0.5)+'s');am.setAttribute('repeatCount','indefinite');am.setAttribute('begin',(1.2+ai*0.15)+'s');am.setAttribute('rotate','auto');
+   var mp=document.createElementNS(NS,'mpath');mp.setAttributeNS(XL,'href','#mva'+ai);mp.setAttribute('href','#mva'+ai);am.appendChild(mp);dot.appendChild(am);arcsG.appendChild(dot);ai++;});
+  function node(p,hubn){var core=document.createElementNS(NS,'circle');core.setAttribute('cx',p[0].toFixed(1));core.setAttribute('cy',p[1].toFixed(1));core.setAttribute('r',hubn?5:2.8);core.setAttribute('class','mv-node-core');if(hubn)core.setAttribute('filter','url(#mvGlow)');nodesG.appendChild(core);
+   for(var r=0;r<2;r++){var ring=document.createElementNS(NS,'circle'),base=hubn?6:3,max=hubn?32:18;ring.setAttribute('cx',p[0].toFixed(1));ring.setAttribute('cy',p[1].toFixed(1));ring.setAttribute('class','mv-node-ring');ring.setAttribute('r',base);ring.setAttribute('opacity','0');
+    var a1=document.createElementNS(NS,'animate');a1.setAttribute('attributeName','r');a1.setAttribute('values',base+';'+max);a1.setAttribute('dur','3s');a1.setAttribute('begin',(r*1.5)+'s');a1.setAttribute('repeatCount','indefinite');
+    var a2=document.createElementNS(NS,'animate');a2.setAttribute('attributeName','opacity');a2.setAttribute('values','0.75;0');a2.setAttribute('dur','3s');a2.setAttribute('begin',(r*1.5)+'s');a2.setAttribute('repeatCount','indefinite');
+    ring.appendChild(a1);ring.appendChild(a2);nodesG.appendChild(ring);}}
+  nodes.forEach(function(n){node(P(n[0],n[1]),false);});node(hp,true);
+  function draw(){arcsG.querySelectorAll('.mv-arc').forEach(function(p){p.style.strokeDashoffset='0';});}
+  var mapSec=document.getElementById('global');
+  if('IntersectionObserver' in window){
+   var drawn=false;
+   new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting&&!drawn){drawn=true;setTimeout(draw,200);}});},{threshold:.3}).observe(mapSec);
+  }else{setTimeout(draw,400);}
+ })();
+})();
+</script>
+</body>
+</html>
