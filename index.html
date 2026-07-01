@@ -23,7 +23,8 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--bronze-soft);color:#fff}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,60px)}
 .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze)}
-.disclaimer{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:900;background:rgba(10,9,8,.9);border:1px solid var(--line);border-radius:50px;padding:7px 16px;font-size:.66rem;letter-spacing:.04em;color:var(--muted);backdrop-filter:blur(6px);white-space:nowrap}
+.disclaimer{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:900;background:rgba(10,9,8,.9);border:1px solid var(--line);border-radius:50px;padding:7px 16px;font-size:.66rem;letter-spacing:.04em;color:var(--muted);backdrop-filter:blur(6px);white-space:nowrap;transition:opacity .2s}
+.disclaimer.hide{opacity:0;pointer-events:none}
 
 /* ---------- NAV ---------- */
 .mv-nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,60px);transition:background .3s,border-color .3s,padding .3s;border-bottom:1px solid transparent}
@@ -48,10 +49,19 @@ a{color:inherit;text-decoration:none}
 @media(max-width:860px){.mv-links{display:none}.mv-nav>.mv-cta{display:none}.mv-burger{display:flex}}
 
 /* ---------- HERO ---------- */
-.mv-hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#0a0908;display:flex;flex-direction:column}
-#heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mv-hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.35) 0%,rgba(10,9,8,.15) 40%,rgba(10,9,8,.75) 100%);pointer-events:none}
+.mv-hero{position:relative;height:100vh;min-height:680px;overflow:hidden;background:#0a0908;display:flex;flex-direction:column}
+.mv-hero-bp{position:absolute;inset:0;background-image:linear-gradient(rgba(200,160,106,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(200,160,106,.07) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(circle at 50% 42%,#000 0%,transparent 72%);mask-image:radial-gradient(circle at 50% 42%,#000 0%,transparent 72%)}
+.mv-hero-model{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 0 40px}
+.mv-hero-model svg{width:min(1180px,108vw);height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+.iso-b{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.19,.86,.28,1)}
+.iso-b.grow{transform:scaleY(1)}
+.iso-tree{opacity:0;transition:opacity .6s ease}
+.iso-tree.grow{opacity:1}
+.mv-hero-veil{position:absolute;inset:0;background:radial-gradient(ellipse 780px 480px at 50% 44%,rgba(10,9,8,.86) 0%,rgba(10,9,8,.58) 55%,rgba(10,9,8,.2) 100%),linear-gradient(180deg,rgba(10,9,8,.3) 0%,rgba(10,9,8,.1) 30%,rgba(10,9,8,.85) 100%);pointer-events:none}
 .mv-hero-inner{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 24px 60px}
+.mv-dimline{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:34px;color:var(--muted);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase}
+.mv-dimline .tick{width:1px;height:9px;background:var(--bronze-soft)}
+.mv-dimline .ln{width:70px;height:1px;background:var(--bronze-soft)}
 .mv-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--bronze-soft);border-radius:50px;padding:8px 18px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-bottom:30px}
 .mv-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--bronze);box-shadow:0 0 10px var(--bronze)}
 .mv-hero h1{font-family:var(--serif);font-size:clamp(2.6rem,6.4vw,5.2rem);font-weight:600;letter-spacing:-.01em;line-height:1.06;color:var(--ink)}
@@ -86,7 +96,8 @@ a{color:inherit;text-decoration:none}
 .mv-tcard{position:relative;border-radius:6px;background:var(--panel);border:1px solid var(--line);padding:30px 26px;min-height:220px;transition:transform .25s cubic-bezier(.22,.61,.36,1);transform-style:preserve-3d;will-change:transform;overflow:hidden}
 .mv-tglow{position:absolute;inset:0;background:radial-gradient(circle at var(--px,50%) var(--py,50%),rgba(200,160,106,.14),transparent 46%);opacity:0;transition:opacity .3s;pointer-events:none}
 .mv-tcard.on .mv-tglow{opacity:1}
-.mv-tcard .num{font-family:var(--serif);font-size:.85rem;color:var(--bronze);opacity:.8}
+.mv-ticon{width:30px;height:30px;color:var(--bronze);opacity:.9;transform:translateZ(24px)}
+.mv-tcard .num{font-family:var(--serif);font-size:.85rem;color:var(--bronze);opacity:.8;margin-top:14px}
 .mv-tcard h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin-top:18px;transform:translateZ(30px)}
 .mv-tcard p{color:var(--muted);margin-top:10px;font-size:.9rem;line-height:1.55;transform:translateZ(20px)}
 @media(max-width:900px){.mv-services{grid-template-columns:1fr 1fr}}
@@ -97,14 +108,20 @@ a{color:inherit;text-decoration:none}
 .mv-ring-scene{height:640px;display:grid;place-items:center;perspective:1200px;overflow:hidden;touch-action:none;cursor:grab;position:relative}
 .mv-ring-scene:active{cursor:grabbing}
 .mv-ring{position:relative;width:clamp(160px,22vw,240px);height:calc(clamp(160px,22vw,240px)*1.25);transform-style:preserve-3d;will-change:transform}
-.mv-ring-item{position:absolute;inset:0;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 22px 55px rgba(0,0,0,.55);border:1px solid rgba(245,242,234,.1);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0);filter:grayscale(.25) sepia(.32) saturate(1.15) contrast(1.06) brightness(.92)}
-.mv-ring-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,9,8,.55))}
+.mv-ring-item{position:absolute;inset:0;border-radius:8px;background:#c9c2ae;box-shadow:0 22px 55px rgba(0,0,0,.55);border:1px solid rgba(245,242,234,.1);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0);display:flex;align-items:center;justify-content:center}
+.mv-ring-item svg{width:100%;height:100%;display:block}
+.mv-ring-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,9,8,.6));pointer-events:none}
+.mv-ring-item .tag{position:absolute;left:10px;bottom:9px;z-index:2;color:#f5f2ea;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .mv-ring-label{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:20;background:rgba(10,9,8,.85);border:1px solid var(--line);border-radius:50px;padding:8px 18px;font-size:.68rem;font-weight:700;letter-spacing:.1em;color:var(--muted);pointer-events:none;transition:color .25s;white-space:nowrap}
 .mv-ring-label.ready{color:var(--bronze)}
 .mv-lbx{position:fixed;inset:0;z-index:700;background:rgba(6,5,4,.95);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
 .mv-lbx.open{display:flex;opacity:1}
-.mv-lbx img{max-width:88vw;max-height:84vh;object-fit:contain;border-radius:8px;box-shadow:0 30px 90px rgba(0,0,0,.6);filter:grayscale(.25) sepia(.32) saturate(1.15) contrast(1.06) brightness(.92)}
-.mv-lbx-back{position:absolute;top:24px;left:24px;background:rgba(20,18,16,.92);border:1px solid var(--line);border-radius:50px;padding:10px 18px 10px 14px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.25s}
+.mv-lbx .lbx-card{width:min(720px,88vw,calc(82vh * 0.8));aspect-ratio:4/5;background:#c9c2ae;border-radius:10px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6);position:relative}
+.mv-lbx .lbx-card svg{width:100%;height:100%;display:block}
+.mv-lbx .lbx-cap{position:absolute;left:22px;bottom:20px;z-index:2;color:#f5f2ea}
+.mv-lbx .lbx-cap .t{font-family:var(--serif);font-size:1.3rem;font-weight:600}
+.mv-lbx .lbx-cap .s{font-size:.74rem;color:rgba(245,242,234,.7);margin-top:4px;letter-spacing:.03em}
+.mv-lbx-back{position:absolute;top:24px;left:24px;background:rgba(20,18,16,.92);border:1px solid var(--line);border-radius:50px;padding:10px 18px 10px 14px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.25s;z-index:3}
 .mv-lbx-back:hover{border-color:var(--bronze);color:var(--bronze)}
 
 /* ---------- GLOBAL MAP ---------- */
@@ -196,7 +213,8 @@ a{color:inherit;text-decoration:none}
 
 <!-- HERO -->
 <section class="mv-hero" id="top">
- <canvas id="heroCanvas"></canvas>
+ <div class="mv-hero-bp"></div>
+ <div class="mv-hero-model" id="heroModel"></div>
  <div class="mv-hero-veil"></div>
  <div class="mv-hero-inner">
   <span class="mv-badge"><span class="dot"></span>15+ Years of Architectural Craftsmanship</span>
@@ -206,6 +224,7 @@ a{color:inherit;text-decoration:none}
    <a class="mv-btn solid mag" href="#portfolio">View Our Work</a>
    <a class="mv-btn ghost mag" href="#contact">Request a Quote &#8594;</a>
   </div>
+  <div class="mv-dimline"><span class="tick"></span><span class="ln"></span>Scale 1:200 Massing Study<span class="ln"></span><span class="tick"></span></div>
  </div>
  <div class="mv-scrollcue">Scroll<span></span></div>
 </section>
@@ -228,12 +247,12 @@ a{color:inherit;text-decoration:none}
   <p>Every model unifies traditional hand craft with 3D print precision, AR/VR interaction and photoreal rendering &mdash; built the way a masterpiece is, not just a model.</p>
  </div>
  <div class="mv-services" id="mvServices">
-  <div class="mv-tcard"><div class="mv-tglow"></div><div class="num">01</div><h3>3D Technology</h3><p>Model manipulation, fly-through, walk-through and 4K rendering for full digital immersion.</p></div>
-  <div class="mv-tcard"><div class="mv-tglow"></div><div class="num">02</div><h3>Physical Models</h3><p>Bespoke, schematic, competition and mechanical models built to dimensional precision.</p></div>
-  <div class="mv-tcard"><div class="mv-tglow"></div><div class="num">03</div><h3>3D Printing</h3><p>Advanced fabrication techniques for detail that traditional model making can't match alone.</p></div>
-  <div class="mv-tcard"><div class="mv-tglow"></div><div class="num">04</div><h3>AR / VR Integration</h3><p>360&deg; virtual immersive experiences layered directly onto the physical model.</p></div>
-  <div class="mv-tcard"><div class="mv-tglow"></div><div class="num">05</div><h3>Rendering &amp; Visualization</h3><p>Highly realistic rendering and montage services that sell the vision before it's built.</p></div>
-  <div class="mv-tcard"><div class="mv-tglow"></div><div class="num">06</div><h3>Event Support</h3><p>On-site technical support for sales launches and exhibition engagements.</p></div>
+  <div class="mv-tcard"><div class="mv-tglow"></div><svg class="mv-ticon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="14,3 24,8.5 24,19.5 14,25 4,19.5 4,8.5"/><polyline points="4,8.5 14,14 24,8.5"/><line x1="14" y1="14" x2="14" y2="25"/></svg><div class="num">01</div><h3>3D Technology</h3><p>Model manipulation, fly-through, walk-through and 4K rendering for full digital immersion.</p></div>
+  <div class="mv-tcard"><div class="mv-tglow"></div><svg class="mv-ticon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="24" x2="25" y2="24"/><rect x="6" y="12" width="6" height="12"/><rect x="15" y="6" width="6" height="18"/></svg><div class="num">02</div><h3>Physical Models</h3><p>Bespoke, schematic, competition and mechanical models built to dimensional precision.</p></div>
+  <div class="mv-tcard"><div class="mv-tglow"></div><svg class="mv-ticon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="14,4 18,10 10,10"/><line x1="8" y1="14" x2="20" y2="14"/><line x1="7" y1="18" x2="21" y2="18"/><line x1="6" y1="22" x2="22" y2="22"/></svg><div class="num">03</div><h3>3D Printing</h3><p>Advanced fabrication techniques for detail that traditional model making can't match alone.</p></div>
+  <div class="mv-tcard"><div class="mv-tglow"></div><svg class="mv-ticon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="22" height="12" rx="4"/><circle cx="10" cy="15" r="2.6"/><circle cx="18" cy="15" r="2.6"/><path d="M3 13 Q0 15 3 17"/><path d="M25 13 Q28 15 25 17"/></svg><div class="num">04</div><h3>AR / VR Integration</h3><p>360&deg; virtual immersive experiences layered directly onto the physical model.</p></div>
+  <div class="mv-tcard"><div class="mv-tglow"></div><svg class="mv-ticon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="4"/><line x1="14" y1="4" x2="14" y2="8"/><line x1="14" y1="20" x2="14" y2="24"/><line x1="4" y1="14" x2="8" y2="14"/><line x1="20" y1="14" x2="24" y2="14"/></svg><div class="num">05</div><h3>Rendering &amp; Visualization</h3><p>Highly realistic rendering and montage services that sell the vision before it's built.</p></div>
+  <div class="mv-tcard"><div class="mv-tglow"></div><svg class="mv-ticon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="4" x2="7" y2="24"/><path d="M7 5 L21 8 L7 13 Z"/></svg><div class="num">06</div><h3>Event Support</h3><p>On-site technical support for sales launches and exhibition engagements.</p></div>
  </div>
 </section>
 
@@ -343,10 +362,9 @@ a{color:inherit;text-decoration:none}
  </div>
 </footer>
 
-<div class="mv-lbx" id="mvLbx"><button id="mvLbxClose" class="mv-lbx-back">&#8617; Back</button><img id="mvLbxImg" alt=""></div>
+<div class="mv-lbx" id="mvLbx"><button id="mvLbxClose" class="mv-lbx-back">&#8617; Back</button><div class="lbx-card" id="mvLbxCard"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="map-data.js"></script>
 <script>
 (function(){
@@ -412,75 +430,94 @@ a{color:inherit;text-decoration:none}
  function mqrow(id){var el=document.getElementById(id);var html=CLIENTS.map(function(c){return '<span class="mv-mq-pill">'+c+'</span>';}).join('');el.innerHTML=html+html;}
  mqrow('mqRow1');mqrow('mqRow2');
 
- // ---------- Hero smoke shader ----------
+ // ---------- Isometric massing-model generator (shared: hero + portfolio) ----------
+ function mulberry32(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+ function isoScene(opts){
+  var rand=mulberry32(opts.seed);
+  var cols=opts.cols,rows=opts.rows,TW=opts.tileW,TH=opts.tileH;
+  var originX=opts.originX,originY=opts.originY,minH=opts.minH,maxH=opts.maxH;
+  var tiles=[];
+  for(var gx=0;gx<cols;gx++){for(var gy=0;gy<rows;gy++){
+   var r=rand();
+   var type=r<0.46?'building':(r<0.68?'tree':'empty');
+   tiles.push({gx:gx,gy:gy,type:type,h:minH+rand()*(maxH-minH),rnd:rand()});
+  }}
+  var buildings=tiles.filter(function(t){return t.type==='building';});
+  buildings.sort(function(a,b){return b.h-a.h;});
+  if(buildings.length)buildings[0].accent=true;
+  tiles.sort(function(a,b){return(a.gx+a.gy)-(b.gx+b.gy);});
+  var footTop=[originX,originY-TH],
+   footRight=[originX+cols*TW,originY+(cols-1)*TH],
+   footBottom=[originX+(cols-rows)*TW,originY+(cols+rows-1)*TH],
+   footLeft=[originX-rows*TW,originY+(rows-1)*TH];
+  var footCx=(footTop[0]+footRight[0]+footBottom[0]+footLeft[0])/4,footCy=(footTop[1]+footRight[1]+footBottom[1]+footLeft[1])/4;
+  var footRx=(footRight[0]-footLeft[0])/2+16,footRy=(footBottom[1]-footTop[1])/2+16;
+  var svg='<ellipse cx="'+footCx.toFixed(1)+'" cy="'+footCy.toFixed(1)+'" rx="'+footRx.toFixed(1)+'" ry="'+footRy.toFixed(1)+'" fill="#100e0c" opacity=".28"/>';
+  svg+='<polygon points="'+[footTop,footRight,footBottom,footLeft].map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')+'" fill="#d9d2c1" stroke="#8f8672" stroke-width="1.2"/>';
+  for(var gx=0;gx<=cols-1;gx++){
+   var a=[originX+(gx-0)*TW,originY+(gx+0)*TH],b=[originX+(gx-(rows-1))*TW,originY+(gx+rows-1)*TH];
+   svg+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="#8f8672" stroke-width=".5" opacity=".45"/>';
+  }
+  for(var gy=0;gy<=rows-1;gy++){
+   var c=[originX+(0-gy)*TW,originY+(0+gy)*TH],d=[originX+((cols-1)-gy)*TW,originY+((cols-1)+gy)*TH];
+   svg+='<line x1="'+c[0].toFixed(1)+'" y1="'+c[1].toFixed(1)+'" x2="'+d[0].toFixed(1)+'" y2="'+d[1].toFixed(1)+'" stroke="#8f8672" stroke-width=".5" opacity=".45"/>';
+  }
+  var buildIndex=0,ids=[];
+  tiles.forEach(function(t,i){
+   var cx=originX+(t.gx-t.gy)*TW,cy=originY+(t.gx+t.gy)*TH;
+   if(t.type==='empty')return;
+   if(t.type==='tree'){
+    var th=9+t.rnd*7;
+    svg+='<g class="iso-tree" id="'+opts.prefix+'t'+i+'"><polygon points="'+cx.toFixed(1)+','+(cy-th).toFixed(1)+' '+(cx-7).toFixed(1)+','+(cy-1).toFixed(1)+' '+(cx+7).toFixed(1)+','+(cy-1).toFixed(1)+'" fill="#7f9270" stroke="#4c5a44" stroke-width=".6"/><line x1="'+cx.toFixed(1)+'" y1="'+(cy-1).toFixed(1)+'" x2="'+cx.toFixed(1)+'" y2="'+cy.toFixed(1)+'" stroke="#4c5a44" stroke-width="1"/></g>';
+    ids.push({id:opts.prefix+'t'+i,tree:true});
+    return;
+   }
+   var h=t.h;
+   var N=[cx,cy-TH],E=[cx+TW,cy],S=[cx,cy+TH],W=[cx-TW,cy];
+   var Nt=[cx,cy-TH-h],Et=[cx+TW,cy-h],St=[cx,cy+TH-h],Wt=[cx-TW,cy-h];
+   var top=t.accent?'#c8a06a':(buildIndex%3===0?'#efe9dc':'#e3ddce');
+   var right=t.accent?'#a3814f':'#cfc7b3';
+   var left=t.accent?'#7d6038':'#b3ab97';
+   buildIndex++;
+   var gid=opts.prefix+'b'+i;
+   svg+='<g class="iso-b" id="'+gid+'">'
+    +'<polygon points="'+W.map(function(v){return v.toFixed(1);}).join(',')+' '+S.map(function(v){return v.toFixed(1);}).join(',')+' '+St.map(function(v){return v.toFixed(1);}).join(',')+' '+Wt.map(function(v){return v.toFixed(1);}).join(',')+'" fill="'+left+'" stroke="#4a4436" stroke-width=".7"/>'
+    +'<polygon points="'+S.map(function(v){return v.toFixed(1);}).join(',')+' '+E.map(function(v){return v.toFixed(1);}).join(',')+' '+Et.map(function(v){return v.toFixed(1);}).join(',')+' '+St.map(function(v){return v.toFixed(1);}).join(',')+'" fill="'+right+'" stroke="#4a4436" stroke-width=".7"/>'
+    +'<polygon points="'+Nt.map(function(v){return v.toFixed(1);}).join(',')+' '+Et.map(function(v){return v.toFixed(1);}).join(',')+' '+St.map(function(v){return v.toFixed(1);}).join(',')+' '+Wt.map(function(v){return v.toFixed(1);}).join(',')+'" fill="'+top+'" stroke="#4a4436" stroke-width=".7"/>'
+    +'</g>';
+   ids.push({id:gid,tree:false});
+  });
+  return {svg:svg,ids:ids};
+ }
+ function growIn(ids,rootEl,stagger){
+  ids.forEach(function(it,i){
+   var el=rootEl.querySelector('#'+it.id);
+   if(!el)return;
+   setTimeout(function(){el.classList.add('grow');},60+i*(stagger||22));
+  });
+ }
+
+ // ---------- Hero massing model ----------
  (function(){
-  if(!window.THREE)return;
-  var NOISE=`
-vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
-vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
-vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
-vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
-float snoise(vec3 v){
- const vec2 C=vec2(1.0/6.0,1.0/3.0);const vec4 D=vec4(0.0,0.5,1.0,2.0);
- vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
- vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.0-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
- vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
- i=mod289(i);
- vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
- float n_=0.142857142857;vec3 ns=n_*D.wyz-D.xzx;
- vec4 j=p-49.0*floor(p*ns.z*ns.z);
- vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.0*x_);
- vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.0-abs(x)-abs(y);
- vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
- vec4 s0=floor(b0)*2.0+1.0;vec4 s1=floor(b1)*2.0+1.0;vec4 sh=-step(h,vec4(0.0));
- vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
- vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
- vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
- p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
- vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);m=m*m;
- return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
-}`;
-  var VS='void main(){gl_Position=vec4(position.xy,0.0,1.0);}';
-  var FS=NOISE+`
-precision highp float;uniform float uTime;uniform vec2 uRes;uniform vec2 uMouse;
-float fbm(vec3 p){float a=0.5,s=0.0;for(int i=0;i<6;i++){s+=a*snoise(p);p*=2.02;a*=0.5;}return s;}
-void main(){
- vec2 uv=gl_FragCoord.xy/uRes.xy;float asp=uRes.x/uRes.y;
- vec2 p=vec2(uv.x*asp,uv.y)*1.25;float t=uTime*0.04;
- vec2 m=vec2(uMouse.x*asp,uMouse.y)*1.25;
- vec3 q=vec3(p*1.4,t);float w1=fbm(q);
- float w2=fbm(q+vec3(w1*1.1)+vec3(3.4,1.9,0.0));
- float f=fbm(vec3(p*1.3+vec2(w2*1.0),t*1.1));
- float d=distance(p,m);f+=0.09*sin(d*11.0-uTime*1.4)*exp(-d*2.4);
- float v=clamp(f*0.6+0.42,0.0,1.0);
- vec3 base=vec3(0.039,0.035,0.031);
- vec3 bronze=vec3(0.545,0.408,0.239);
- vec3 col=mix(base,bronze*0.55,smoothstep(0.5,0.86,v));
- col=mix(col,bronze*1.15,smoothstep(0.83,1.0,v)*0.6);
- col*=1.0-0.45*pow(distance(uv,vec2(0.5,0.42)),2.0);
- gl_FragColor=vec4(col,1.0);
-}`;
-  var cv=document.getElementById('heroCanvas');
-  var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
-  var scene=new THREE.Scene();var cam=new THREE.Camera();
-  var uni={uTime:{value:0},uRes:{value:new THREE.Vector2(1,1)},uMouse:{value:new THREE.Vector2(0.5,0.42)}};
-  var mat=new THREE.ShaderMaterial({uniforms:uni,vertexShader:VS,fragmentShader:FS});
-  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat));
-  function resize(){var w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;renderer.setSize(w,h,false);uni.uRes.value.set(w*renderer.getPixelRatio(),h*renderer.getPixelRatio());}
-  resize();addEventListener('resize',resize);
-  var tm=new THREE.Vector2(0.5,0.42);
-  addEventListener('pointermove',function(e){tm.set(e.clientX/innerWidth,1.0-e.clientY/innerHeight);});
-  function tick(t){uni.uTime.value=t*0.001;uni.uMouse.value.lerp(tm,0.05);renderer.render(scene,cam);requestAnimationFrame(tick);}
-  requestAnimationFrame(tick);
+  var host=document.getElementById('heroModel');
+  var res=isoScene({seed:7,cols:7,rows:5,tileW:58,tileH:29,minH:24,maxH:150,originX:450,originY:150,prefix:'h'});
+  host.innerHTML='<svg viewBox="0 0 900 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+res.svg+'</svg>';
+  var svgEl=host.querySelector('svg');
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){growIn(res.ids,svgEl,26);});}
+  else{growIn(res.ids,svgEl,26);}
  })();
 
  // ---------- Portfolio ring ----------
  (function(){
-  var SEEDS=["strata-01","strata-02","strata-03","strata-04","strata-05","strata-06","strata-07","strata-08"];
-  var PHOTOS=SEEDS.map(function(s){return 'https://picsum.photos/seed/'+s+'/560/700';});
+  var PROJECTS=["Harborview Residences","Kestrel Tower","Meridian Quarter","The Beacon","Solstice Gardens","Whitmore Campus","Riverside Pavilion","Obsidian Point"];
+  var CARD_SCENES=PROJECTS.map(function(name,i){
+   return isoScene({seed:100+i*17,cols:4,rows:3,tileW:34,tileH:17,minH:16,maxH:84,originX:110,originY:60,prefix:'r'+i+'_'});
+  });
   var ring=document.getElementById('mvRing');
-  ring.innerHTML=PHOTOS.map(function(s,i){return '<div class="mv-ring-item" data-i="'+i+'" style="background-image:url(\''+s+'\')"></div>';}).join('');
+  ring.innerHTML=CARD_SCENES.map(function(res,i){
+   return '<div class="mv-ring-item" data-i="'+i+'"><svg viewBox="0 0 220 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+res.svg+'</svg><span class="tag">'+PROJECTS[i]+'</span></div>';
+  }).join('');
+  [].slice.call(ring.children).forEach(function(el,i){growIn(CARD_SCENES[i].ids,el,14);});
   var scene=document.getElementById('mvRingScene');
   var items=[].slice.call(ring.children),N=items.length,ang=360/N;
   var iw=items[0].offsetWidth||200,RAD=Math.round((iw/2)/Math.tan(Math.PI/N))+20;
@@ -532,9 +569,16 @@ void main(){
    if(el){openLbx(parseInt(el.getAttribute('data-i'),10));}
    else{spinning=true;}
   }
-  var lbx=document.getElementById('mvLbx'),lbxImg=document.getElementById('mvLbxImg');
-  function openLbx(i){lbxImg.src='https://picsum.photos/seed/'+SEEDS[i]+'/1200/1500';lbx.classList.add('open');document.body.style.overflow='hidden';}
-  function closeLbx(){lbx.classList.remove('open');document.body.style.overflow='';spinning=true;vel=0.05;}
+  var lbx=document.getElementById('mvLbx'),lbxCard=document.getElementById('mvLbxCard');
+  function openLbx(i){
+   var big=isoScene({seed:100+i*17,cols:5,rows:4,tileW:46,tileH:23,minH:20,maxH:120,originX:230,originY:70,prefix:'lb'+i+'_'});
+   lbxCard.innerHTML='<svg viewBox="0 0 460 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+big.svg+'</svg><div class="lbx-cap"><div class="t">'+PROJECTS[i]+'</div><div class="s">Scale 1:200 &middot; Physical massing model</div></div>';
+   lbx.classList.add('open');document.body.style.overflow='hidden';
+   var disc=document.querySelector('.disclaimer');if(disc)disc.classList.add('hide');
+   var svgEl=lbxCard.querySelector('svg');
+   setTimeout(function(){growIn(big.ids,svgEl,16);},50);
+  }
+  function closeLbx(){lbx.classList.remove('open');document.body.style.overflow='';spinning=true;vel=0.05;var disc=document.querySelector('.disclaimer');if(disc)disc.classList.remove('hide');}
   document.getElementById('mvLbxClose').addEventListener('click',closeLbx);
   addEventListener('keydown',function(e){if(e.key==='Escape'&&lbx.classList.contains('open'))closeLbx();});
   function tick(){
